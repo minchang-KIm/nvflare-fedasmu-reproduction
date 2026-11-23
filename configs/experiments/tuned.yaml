@@ -10,6 +10,13 @@ runs:
   fedasmu:
     mu_alpha: 1.0
     mu_beta: 10.0
+- model: cnn
+  dataset: cifar100
+  algorithm: fedasmu
+  variant: m1b10
+  fedasmu:
+    mu_alpha: 1.0
+    mu_beta: 10.0
 - model: lenet5
   dataset: cifar10
   algorithm: fedasmu
@@ -17,3 +24,17 @@ runs:
   fedasmu:
     mu_alpha: 1.0
     mu_beta: 10.0
+- model: lenet5
+  dataset: cifar100
+  algorithm: fedasmu
+  variant: m3b1
+  fedasmu:
+    mu_alpha: 3.0
+    mu_beta: 1.0
+- model: lenet5
+  dataset: fmnist
+  algorithm: fedasmu
+  variant: m10b1
+  fedasmu:
+    mu_alpha: 10.0
+    mu_beta: 1.0
