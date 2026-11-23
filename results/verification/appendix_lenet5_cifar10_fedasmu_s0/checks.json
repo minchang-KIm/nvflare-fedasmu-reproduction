@@ -269,11 +269,11 @@
    "id": "M4",
    "what": "policy-gradient step raises log P(chosen slots) when R > b and lowers it when R < b",
    "source": "Eq. 5 / REINFORCE",
-   "n": 83,
+   "n": 82,
    "max_err": null,
    "tol": null,
    "ok": true,
-   "note": "direction correct in 98.8% of updates"
+   "note": "direction correct in 100.0% of updates; 1 update(s) with a change below float32 resolution excluded"
   }
  ]
 }

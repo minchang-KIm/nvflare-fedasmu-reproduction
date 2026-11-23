@@ -225,9 +225,13 @@ def verify_fedasmu(rep, tr, cfg):
     rep.check("M3", "advantage = R - b (moving-average baseline)", "Eq. 5 / REINFORCE", len(mu),
               rel_err(mu.meta_adv, mu.meta_reward - mu.meta_baseline_before), 1e-9)
     nz = mu[mu.meta_adv.abs() > 1e-8]
+    # a step whose log-probability change is below float32 resolution (exactly 0) cannot show a direction
+    flat = int(((nz.meta_lp_after - nz.meta_lp_before) == 0).sum())
+    nz = nz[(nz.meta_lp_after - nz.meta_lp_before) != 0]
     same = (np.sign(nz.meta_lp_after - nz.meta_lp_before) == np.sign(nz.meta_adv)).mean() if len(nz) else float("nan")
     rep.check("M4", "policy-gradient step raises log P(chosen slots) when R > b and lowers it when R < b", "Eq. 5 / REINFORCE",
-              len(nz), ok=len(nz) > 0 and same >= 0.95, note=f"direction correct in {same * 100:.1f}% of updates")
+              len(nz), ok=len(nz) > 0 and same >= 0.95, note=f"direction correct in {same * 100:.1f}% of updates"
+              + (f"; {flat} update(s) with a change below float32 resolution excluded" if flat else ""))
     # ---------------- evidence: real rows ----------------
     ex = acc[acc.g_dot_prev.notna()].head(1)
     for _, r in ex.iterrows():

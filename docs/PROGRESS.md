@@ -181,3 +181,15 @@ records a hash is necessarily the *next* one; each entry lists the code commit).
 - 2026-11-19, two-host deployment check (not the simulator): NVFLARE provisioned server on dev-host, two client sites on gpu-host, job submitted through the admin API (`scripts/xhost_job.py`). LeNet / CIFAR-10 FedASMU, 100 devices, 2 concurrent, 100 updates: COMPLETED, 100/100 accepted (site-1 53, site-2 47), 35 mid-training fresh-model merges over the network. Connection: `http://<server-host>:18002` (NVFLARE HTTP driver, provisioned certificates). Evidence in `results/xhost/`. Smoke test only: 2 sites, 100 updates, virtual time unchanged.
 - 2026-11-19, the two-host check was repeated with `scheme: grpc` (provisioned `grpc://<server-host>:18003`). It COMPLETED with 100/100 updates (site-1 53, site-2 47) and 35 fresh-model merges, the same as the HTTP run. Results are in `results/xhost/{http,grpc}/`.
   - `results/xhost/aarch64_py310_wheels.txt`: `pip download nvflare==2.9.0` for linux aarch64 / Python 3.10 (the Jetson JetPack 6 platform) resolves every dependency to a wheel, including grpcio, cryptography and numpy for aarch64. nvflare itself is pure Python. This shows the packages install; it was not run on an Orin.
+- 2026-11-23, wrap-up.
+  - **Tuned runs re-done.** The three tuned runs that had been resumed from a checkpoint (`tuned_{cnn_cifar100, lenet5_cifar100, lenet5_fmnist}`) failed checks D8/D10. The cause: device state is saved per training, while the server rolled back to update 2,000, so the two no longer matched. They were re-run from scratch as `tunedr2_*`, and all three now pass 28/28. The `tuned_*` versions of these three are superseded.
+    - Test accuracy, last 5 evaluations (constants chosen on validation):
+
+      | Workload | FedASMU (chosen constants) | FedASMU default | FedBuff | FedAvg |
+      |---|---|---|---|---|
+      | LeNet / CIFAR-100 (μα 3, μβ 1) | 0.225 | 0.207 | 0.226 | 0.209 |
+      | CNN / CIFAR-100 (μα 1, μβ 10) | 0.271 | 0.257 | 0.267 | 0.253 |
+      | LeNet / FMNIST (μα 10, μβ 1) | 0.816 | 0.814 | 0.791 | 0.832 |
+  - **Verifier fix (M4).** Updates whose log-probability change is exactly 0 (below float32 resolution, e.g. |adv| ≈ 0.005 × η_RL = 0.001) no longer count as wrong-direction.
+  - **ResNet-20 / Tiny-ImageNet: not completed.** The FedASMU run on node2 hung at 3,250 updates on 2026-11-12 (no output since). It could not be stopped from this session (the stop was refused by the permission check), so PID 1949605 and its queue on node2 still need to be killed by hand. Its FedBuff and FedAvg runs never started.
+  - Further reproduction work moves to the separate Flower repository (`../flower-fedasmu-reproduction`).
