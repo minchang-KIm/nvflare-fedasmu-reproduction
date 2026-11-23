@@ -1,0 +1,18 @@
+{
+ "status": "COMPLETED",
+ "algorithm": "fedasmu",
+ "received": 100,
+ "accepted": 100,
+ "discarded": 0,
+ "failed": 0,
+ "rejected_nonfinite": 0,
+ "global_version": 100,
+ "aggregations": 100,
+ "vtime": 7616.4155371590705,
+ "wall": 146.08966088294983,
+ "total_steps": 5315,
+ "total_samples": 252855,
+ "error": null,
+ "meta_updates": 24,
+ "meta_pretrained_records": 0
+}
