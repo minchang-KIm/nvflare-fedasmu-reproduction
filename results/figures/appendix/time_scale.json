@@ -28,12 +28,15 @@
   "fitted": true
  },
  "resnet20-tinyimagenet": {
-  "scale": 0.6272886237009097,
-  "n_ratios": 3,
+  "scale": 1.1954697037484872,
+  "n_ratios": 6,
   "ratios": [
    1.034,
    0.497,
-   0.48
+   0.48,
+   1.883,
+   2.216,
+   2.833
   ],
   "provisional": true,
   "fitted": true
